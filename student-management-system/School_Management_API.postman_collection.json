@@ -1,0 +1,247 @@
+{
+  "info": {
+    "name": "School Management API",
+    "description": "API collection for managing schools with proximity-based sorting",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add School",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Harvard Academy\",\n  \"address\": \"100 Harvard Street, Cambridge, MA\",\n  \"latitude\": 42.3601,\n  \"longitude\": -71.0589\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/schools/addSchool",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "schools",
+            "addSchool"
+          ]
+        },
+        "description": "Add a new school to the database. Required fields: name, address, latitude, longitude"
+      },
+      "response": []
+    },
+    {
+      "name": "Add School - Example 2",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Stanford University School\",\n  \"address\": \"450 Serra Mall, Stanford, CA\",\n  \"latitude\": 37.4419,\n  \"longitude\": -122.1430\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/schools/addSchool",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "schools",
+            "addSchool"
+          ]
+        },
+        "description": "Add another school example"
+      },
+      "response": []
+    },
+    {
+      "name": "Add School - Validation Error Example",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"address\": \"123 Test St\",\n  \"latitude\": 100,\n  \"longitude\": -71.0589\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/schools/addSchool",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "schools",
+            "addSchool"
+          ]
+        },
+        "description": "Example of validation error - invalid latitude and empty name"
+      },
+      "response": []
+    },
+    {
+      "name": "List Schools by Proximity",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/schools/listSchools?latitude=40.7128&longitude=-74.0060",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "schools",
+            "listSchools"
+          ],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "40.7128"
+            },
+            {
+              "key": "longitude",
+              "value": "-74.0060"
+            }
+          ]
+        },
+        "description": "Retrieve all schools sorted by proximity to the given coordinates (New York City example)"
+      },
+      "response": []
+    },
+    {
+      "name": "List Schools by Proximity - Boston",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/schools/listSchools?latitude=42.3601&longitude=-71.0589",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "schools",
+            "listSchools"
+          ],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "42.3601"
+            },
+            {
+              "key": "longitude",
+              "value": "-71.0589"
+            }
+          ]
+        },
+        "description": "Retrieve all schools sorted by proximity to Boston coordinates"
+      },
+      "response": []
+    },
+    {
+      "name": "List Schools - Missing Parameters",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/schools/listSchools?latitude=40.7128",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "schools",
+            "listSchools"
+          ],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "40.7128"
+            }
+          ]
+        },
+        "description": "Example of validation error - missing longitude parameter"
+      },
+      "response": []
+    },
+    {
+      "name": "List Schools - Invalid Latitude",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/schools/listSchools?latitude=150&longitude=-74.0060",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "schools",
+            "listSchools"
+          ],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "150"
+            },
+            {
+              "key": "longitude",
+              "value": "-74.0060"
+            }
+          ]
+        },
+        "description": "Example of validation error - invalid latitude (out of range)"
+      },
+      "response": []
+    }
+  ]
+}
